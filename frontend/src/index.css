@@ -1,0 +1,89 @@
+:root {
+  /* Light theme — matches screenshot */
+  --bg-page:            #dce8f4;
+  --bg-card:            #ffffff;
+  --bg-card-hover:      #f5f9ff;
+  --bg-weather:         #f0f5fb;
+  --bg-weather-hover:   #e8f2fa;
+  --border:             #d0e0ef;
+  --border-strong:      #b8cedf;
+
+  --text-heading:       #0d2244;
+  --text-number:        #1a3f7a;
+  --text-label:         #7a9dbf;
+  --text-muted:         #aac0d4;
+  --text-sub:           #2a4a6a;
+
+  --header-bg:          #ffffff;
+  --header-border:      #dce8f4;
+
+  --tab-active-bg:      #1a3f7a;
+  --tab-active-text:    #ffffff;
+  --tab-inactive-text:  #4a6a8a;
+  --tab-inactive-border:#d0e0ef;
+
+  --refresh-bg:         #1a3f7a;
+  --refresh-text:       #ffffff;
+  --icon-btn-color:     #4a6a8a;
+  --icon-btn-border:    #d0e0ef;
+
+  --shadow-card:        0 2px 12px rgba(10, 40, 90, 0.08);
+  --shadow-main:        0 4px 32px rgba(10, 40, 90, 0.12);
+
+  --radius-card:        10px;
+  --radius-btn:         6px;
+
+  --font: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+[data-theme='dark'] {
+  --bg-page:            #060d1e;
+  --bg-card:            #0d1830;
+  --bg-card-hover:      #121f3a;
+  --bg-weather:         #0a1428;
+  --bg-weather-hover:   #0f1c34;
+  --border:             #1c2e4a;
+  --border-strong:      #243c5e;
+
+  --text-heading:       #e0eefa;
+  --text-number:        #5bc4ff;
+  --text-label:         #5a82a4;
+  --text-muted:         #3a5a7a;
+  --text-sub:           #c0dcf0;
+
+  --header-bg:          #080f22;
+  --header-border:      #1c2e4a;
+
+  --tab-active-bg:      #1e3f70;
+  --tab-active-text:    #ffffff;
+  --tab-inactive-text:  #5a82a4;
+  --tab-inactive-border:#1c2e4a;
+
+  --refresh-bg:         #1e3f70;
+  --refresh-text:       #e0eefa;
+  --icon-btn-color:     #5a82a4;
+  --icon-btn-border:    #1c2e4a;
+
+  --shadow-card:        0 2px 12px rgba(0, 0, 0, 0.4);
+  --shadow-main:        0 4px 32px rgba(0, 0, 0, 0.5);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg-page);
+  color: var(--text-heading);
+  font-family: var(--font);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.3s, color 0.3s;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}

@@ -1,0 +1,132 @@
+/* ── Outer grid: 3 metric cols + 1 weather col ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 280px;
+  grid-template-rows: 1fr 1fr;
+  min-height: 260px;
+}
+
+.weatherArea {
+  grid-row: 1 / 3;
+  grid-column: 4 / 5;
+  border-left: 1px solid var(--border);
+}
+
+/* ── Individual metric cell ── */
+.card {
+  padding: 28px 28px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.18s;
+  position: relative;
+}
+
+/* Remove bottom border from last row */
+.card:nth-child(4),
+.card:nth-child(5),
+.card:nth-child(6) {
+  border-bottom: none;
+}
+
+/* Remove right border from col-3 (before weather panel) */
+.card:nth-child(3),
+.card:nth-child(6) {
+  border-right: none;
+}
+
+.card:hover {
+  background: var(--bg-card-hover);
+}
+
+.label {
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-label);
+}
+
+.value {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--text-number);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* TOTAL OCCUPANCY — first card, larger */
+.totalCard .value {
+  font-size: 4rem;
+}
+
+.totalCard .label {
+  color: var(--text-label);
+}
+
+/* Subtle left accent bar on total card */
+.totalCard::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 20%;
+  height: 60%;
+  width: 3px;
+  background: var(--tab-active-bg);
+  border-radius: 0 3px 3px 0;
+  opacity: 0.6;
+}
+
+.loadingValue {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  line-height: 1;
+}
+
+/* ── Responsive ── */
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto auto auto;
+  }
+
+  .weatherArea {
+    grid-row: 3 / 4;
+    grid-column: 1 / -1;
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .card:nth-child(4),
+  .card:nth-child(5),
+  .card:nth-child(6) {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .card:nth-child(3),
+  .card:nth-child(6) {
+    border-right: 1px solid var(--border);
+  }
+
+  .card:nth-child(3) { border-right: none; }
+  .card:nth-child(6) { border-right: none; border-bottom: none; }
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto auto;
+  }
+
+  .card {
+    padding: 20px 20px 16px;
+  }
+
+  .value { font-size: 2.4rem; }
+  .totalCard .value { font-size: 2.8rem; }
+}
